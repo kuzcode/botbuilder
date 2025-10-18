@@ -173,6 +173,7 @@ export function AddBotDialog({ open, onOpenChange, editingBot }: AddBotDialogPro
                       className="resize-none"
                       rows={3}
                       {...field}
+                      value={field.value || ""}
                       data-testid="input-bot-description"
                     />
                   </FormControl>

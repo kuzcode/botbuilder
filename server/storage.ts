@@ -29,8 +29,11 @@ export class MemStorage implements IStorage {
   async createBot(insertBot: InsertBot): Promise<Bot> {
     const id = randomUUID();
     const bot: Bot = { 
-      ...insertBot, 
       id,
+      name: insertBot.name,
+      token: insertBot.token,
+      description: insertBot.description || null,
+      isActive: insertBot.isActive ?? false,
       commands: JSON.stringify(insertBot.commands),
     };
     this.bots.set(id, bot);
